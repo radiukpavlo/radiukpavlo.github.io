@@ -195,3 +195,9 @@ export function toBibtex(entry: Publication): string {
 export function byYearDesc(a: Publication, b: Publication): number {
   return b.data.year - a.data.year || a.data.title.localeCompare(b.data.title);
 }
+
+/** Awards and similar records with a `years` string ('2022–2024', '2026'): latest year first. */
+export function byLatestYear<T extends { years: string }>(a: T, b: T): number {
+  const last = (y: string) => Number(y.match(/\d{4}/g)?.at(-1) ?? 0);
+  return last(b.years) - last(a.years);
+}

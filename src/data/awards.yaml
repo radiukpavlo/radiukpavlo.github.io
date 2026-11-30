@@ -1,3 +1,12 @@
+- id: nsd-state-stipend-2026
+  title: State Stipend of the National System of Researchers of Ukraine for Young Scientists
+  issuer: Ministry of Education and Science of Ukraine
+  years: '2026'
+  url: https://data.nauka.gov.ua/dashboard-nsd/
+  description: >-
+    National competitive award, 2026 competition, direction Information Technologies and
+    Electronics.
+
 - id: cabinet-scholarship
   title: Scholarship of the Cabinet of Ministers of Ukraine for Young Scientists
   issuer: Committee on State Prizes of Ukraine in Science and Technology

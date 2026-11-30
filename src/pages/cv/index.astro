@@ -2,15 +2,14 @@
 import { getCollection } from 'astro:content';
 import Page from '@/layouts/Page.astro';
 import EmailLink from '@/components/EmailLink.astro';
+import MetricsTable from '@/components/MetricsTable.astro';
 import PubRow from '@/components/PubRow.astro';
-import { byYearDesc, formatNumber, formatRange, formatYearMonth, formatYears } from '@/lib/format';
+import { byLatestYear, byYearDesc, formatRange, formatYearMonth, formatYears } from '@/lib/format';
 import { getMetrics, getProfile, profileLinks } from '@/lib/profile';
 
 const profile = await getProfile();
 const metrics = await getMetrics();
 const links = profileLinks(profile.ids);
-const asOf = (date: string) =>
-  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const byStart = <T extends { data: { start?: string; end: string | null } }>(a: T, b: T) =>
   (b.data.start ?? b.data.end ?? '').localeCompare(a.data.start ?? a.data.end ?? '') ||
   // Same start: an ongoing entry (no end) comes before one that has ended.
@@ -22,8 +21,12 @@ const industry = positions.filter((p) => p.data.sector === 'industry');
 const education = (await getCollection('education')).sort(byStart);
 const projects = (await getCollection('projects'))
   .sort(byStart)
-  .sort((a, b) => Number(b.data.status === 'ongoing') - Number(a.data.status === 'ongoing'));
-const awards = await getCollection('awards');
+  .sort(
+    (a, b) =>
+      Number(b.data.status === 'ongoing') - Number(a.data.status === 'ongoing') ||
+      Number(b.data.euFunded) - Number(a.data.euFunded),
+  );
+const awards = (await getCollection('awards')).sort((a, b) => byLatestYear(a.data, b.data));
 const service = (await getCollection('service')).map((s) => s.data);
 const teaching = (await getCollection('teaching')).filter((c) => c.data.current);
 
@@ -128,7 +131,11 @@ const PDF_ONE_PAGE = '/cv/Pavlo-Radiuk-CV-one-page.pdf';
             {p.acronym && <> ({p.acronym})</>}
           </h3>
           <p>
-            {`${p.programme}${p.grantId ? `, ${p.grantId}` : ''} · ${p.role}`}
+            {`${p.euFunded ? p.programme : `${p.funder}, ${p.programme}`}${
+              p.grantId
+                ? `, ${p.idLabel?.toLowerCase() ?? (p.euFunded ? 'grant agreement' : 'No.')} ${p.grantId}`
+                : ''
+            } · ${p.role}`}
           </p>
         </div>
       </li>)}
@@ -139,11 +146,11 @@ const PDF_ONE_PAGE = '/cv/Pavlo-Radiuk-CV-one-page.pdf';
     <h2 id="cv-pubs" class="section-title">Publications</h2>
     <p class="prose">
       {count('journal')} journal articles, {count('conference')} conference papers,
-      {count('chapter')} book chapters and {count('preprint')} preprints. Google Scholar
-      ({asOf(metrics.scholar.asOf)}): {formatNumber(metrics.scholar.citations)} citations, h-index
-      {metrics.scholar.h}; Scopus ({asOf(metrics.scopus.asOf)}): h-index {metrics.scopus.h}. The
-      full list is on the <a href="/publications/">publications page</a>. Selected:
+      {count('chapter')} book chapters and {count('preprint')} preprints. The full list is on the
+      <a href="/publications/">publications page</a>. Citation indicators, by database:
     </p>
+    <MetricsTable />
+    <p class="prose">Selected:</p>
     <ol class="pubs">
       {selected.map((entry) => (
         <PubRow entry={entry} showThumbnail={false} />
@@ -173,30 +180,30 @@ const PDF_ONE_PAGE = '/cv/Pavlo-Radiuk-CV-one-page.pdf';
       </div>
       <div>
         <dt>Programme committees</dt>
-        <dd>{pcs.map((s) => `${s.venue.split(' — ')[0]} (${formatYears(s.years)})`).join('; ')}</dd>
+        <dd>{pcs.map((s) => `${s.venue.split(' — ')[0]}, ${formatYears(s.years)}`).join('; ')}</dd>
       </div>
       <div>
         <dt>Conference reviewing</dt>
         <dd>
-          {reviewing.map((s) => `${s.venue.split(' — ')[0]} (${formatYears(s.years)})`).join('; ')}
+          {reviewing.map((s) => `${s.venue.split(' — ')[0]}, ${formatYears(s.years)}`).join('; ')}
         </dd>
       </div>
       <div>
         <dt>Editorial</dt>
         <dd>
-          {editorial.map((s) => `${s.role}, ${s.venue} (${formatYears(s.years)})`).join('; ')}
+          {editorial.map((s) => `${s.role}, ${s.venue}, ${formatYears(s.years)}`).join('; ')}
         </dd>
       </div>
       <div>
         <dt>Organising</dt>
         <dd>
-          {organizing.map((s) => `${s.role}, ${s.venue} (${formatYears(s.years)})`).join('; ')}
+          {organizing.map((s) => `${s.role}, ${s.venue}, ${formatYears(s.years)}`).join('; ')}
         </dd>
       </div>
       <div>
         <dt>Dissertation councils</dt>
         <dd>
-          {dissertation.map((s) => `${s.role}, ${s.venue} (${formatYears(s.years)})`).join('; ')}
+          {dissertation.map((s) => `${s.role}, ${s.venue}, ${formatYears(s.years)}`).join('; ')}
         </dd>
       </div>
     </dl>

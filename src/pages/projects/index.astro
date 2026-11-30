@@ -4,18 +4,19 @@ import Page from '@/layouts/Page.astro';
 import EuFunding from '@/components/EuFunding.astro';
 import { formatRange } from '@/lib/format';
 
-// Ongoing projects first, then most recent start.
+// Ongoing projects first (the EU-funded U_CAN on top), then most recent start.
 const projects = (await getCollection('projects')).sort(
   (a, b) =>
     Number(b.data.status === 'ongoing') - Number(a.data.status === 'ongoing') ||
+    Number(b.data.euFunded) - Number(a.data.euFunded) ||
     b.data.start.localeCompare(a.data.start),
 );
 ---
 
 <Page
   title="Projects"
-  description="Funded research projects of Dr. Pavlo Radiuk: the Horizon Europe project U_CAN and three nationally funded projects on UAV inspection of green-energy infrastructure, safety-critical AI decisions and malware detection."
-  lede="Funded research projects in which I take part."
+  description="Funded research projects of Dr. Pavlo Radiuk: the Horizon Europe project U_CAN, the EuroHPC Development Access allocation TRACE, and nationally funded projects on UAV inspection of green-energy infrastructure, safety-critical AI decisions and malware detection."
+  lede="Research projects and computing allocations that I lead or take part in."
 >
   <ul class="projects plain-list">
     {projects.map(({ data: p }) => <li class="project">
@@ -32,7 +33,7 @@ const projects = (await getCollection('projects')).sort(
           <dd>{p.funder} — {p.programme}</dd>
         </div>
         {p.grantId && <div>
-          <dt>{p.euFunded ? 'Grant agreement' : 'State registration'}</dt>
+          <dt>{p.idLabel ?? (p.euFunded ? 'Grant agreement' : 'State registration')}</dt>
           <dd>{p.grantId}</dd>
         </div>}
         <div>

@@ -1,5 +1,6 @@
 # Text used only by the PDF CVs (src/lib/cv-tex.ts). Everything else in the PDFs comes from the
-# same collections as the web pages. Skills and languages follow the 08_cv knowledge base, file 11.
+# same collections as the web pages. Skills and languages follow the CV knowledge base
+# (my-docs career/profile/cv/11_Skills_and_Technical_Stack.md).
 main:
   summary:
     full: >-
@@ -9,7 +10,9 @@ main:
       against expert judgement in cardiac MRI, ECG and chest radiography, and apply them to UAV
       inspection of wind and solar plants and to urban traffic control. I am a Researcher in the
       Khmelnytskyi traffic pilot of the Horizon Europe project U_CAN at Khmelnytskyi National
-      University, and a full-time doctoral candidate for the Doctor of Science degree.
+      University, Principal Investigator of a EuroHPC Joint Undertaking Development Access
+      allocation (TRACE) on the MeluXina GPU supercomputer, and a full-time doctoral candidate for
+      the Doctor of Science degree.
     onePage: >-
       I work on explainable artificial intelligence: methods that map what a deep network has
       learned onto the features clinicians and engineers already use, so that its decisions can be

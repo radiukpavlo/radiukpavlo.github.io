@@ -9,6 +9,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import {
   byYearDesc,
+  byLatestYear,
   displayAuthors,
   doiUrl,
   formatDate,
@@ -65,10 +66,13 @@ async function load() {
     cv,
     positions: data((await getCollection('positions')).sort(byStart)),
     education: data((await getCollection('education')).sort(byStart)),
+    // Ongoing first; among those, the EU-funded project (U_CAN) stays on top.
     projects: data((await getCollection('projects')).sort(byStart)).sort(
-      (a, b) => Number(b.status === 'ongoing') - Number(a.status === 'ongoing'),
+      (a, b) =>
+        Number(b.status === 'ongoing') - Number(a.status === 'ongoing') ||
+        Number(b.euFunded) - Number(a.euFunded),
     ),
-    awards: data(await getCollection('awards')),
+    awards: data(await getCollection('awards')).sort(byLatestYear),
     service: data(await getCollection('service')),
     teaching: data(await getCollection('teaching')).filter((c) => c.current),
     talks: data(await getCollection('talks')).sort((a, b) => b.date.localeCompare(a.date)),
@@ -108,10 +112,9 @@ function when(start: string | undefined, end: string | null, years = false): str
 /** 'International Conference … (DEXA)' → 'DEXA'; names without an acronym are kept whole. */
 const acronym = (name: string) => /\(([^()]+)\)\s*$/.exec(name)?.[1] ?? name;
 
+// Month and year only, so that a rebuild in the same month does not re-date unchanged data.
 const updated = () =>
-  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(
-    new Date(),
-  );
+  new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date());
 
 /* ---------- shared parts ---------- */
 
@@ -209,18 +212,27 @@ function educationItem(e: Education, full: boolean): string {
 }
 
 function projectItem(p: Project, full: boolean): string {
-  const id = p.grantId
-    ? `, ${p.euFunded ? 'grant agreement' : full ? 'state registration No.' : 'No.'}~${tex(p.grantId)}`
-    : '';
+  const label = p.idLabel
+    ? p.idLabel.toLowerCase()
+    : p.euFunded
+      ? 'grant agreement'
+      : full
+        ? 'state registration No.'
+        : 'No.';
+  const id = p.grantId ? `, ${label}~${tex(p.grantId)}` : '';
   if (!full) {
     return item(
       when(p.start, p.end, true),
-      `\\textbf{${tex(p.title)}${p.acronym ? ` (${tex(p.acronym)})` : ''}}, ${tex(p.role)}\\par ` +
+      `\\textbf{${tex(p.title)}${p.acronym ? ` (${tex(p.acronym)})` : ''}}, \\mbox{${tex(p.role)}}\\par ` +
         `${tex(p.euFunded ? p.programme : p.funder)}${id}` +
         (p.euFunded && p.disclaimer ? `\\cveu{${EU_EMBLEM}}{${tex(p.disclaimer)}}` : ''),
     );
   }
-  const source = p.euFunded ? p.programme : `${p.funder}, ${p.programme.toLowerCase()}`;
+  // State programmes read as a phrase ('…, state-funded research and development'); a named call
+  // with its own ID label keeps its capitals.
+  const source = p.euFunded
+    ? p.programme
+    : `${p.funder}, ${p.idLabel ? p.programme : p.programme.toLowerCase()}`;
   return item(
     when(p.start, p.end, !full),
     `\\cvtitle{${tex(p.title)}${p.acronym ? ` (${tex(p.acronym)})` : ''}}` +
@@ -367,17 +379,18 @@ function fullCv(d: Data): string {
       'Academic and research positions',
       entries(academic.map((p) => positionItem(p, true))),
     ),
-    section(
-      'faIndustry',
-      'Industry experience',
-      entries(industry.map((p) => positionItem(p, true))),
-    ),
+    // Funding track record straight after the positions: what an EU panel looks for first.
+    section('faFlask', 'Research projects', entries(d.projects.map((p) => projectItem(p, true)))),
     section(
       'faGraduationCap',
       'Education',
       entries(d.education.map((e) => educationItem(e, true))),
     ),
-    section('faFlask', 'Research projects', entries(d.projects.map((p) => projectItem(p, true)))),
+    section(
+      'faIndustry',
+      'Industry experience',
+      entries(industry.map((p) => positionItem(p, true))),
+    ),
     section(
       'faAward',
       'Awards',
@@ -439,20 +452,6 @@ function fullCv(d: Data): string {
         ),
       ]),
     ),
-    section(
-      'faHandshake',
-      'Collaboration',
-      // The partner statement is third-person copy for proposals; the CV speaks in first person.
-      '\\cvintro{I welcome partners for Horizon Europe, MSCA and EuroHPC proposals in these roles.}' +
-        entries([
-          ...partner.roles.map((r) => item(tex(r.title), tex(r.description))),
-          item(
-            'Organisation',
-            `${tex(partner.picHolder)}, Participant Identification Code (PIC)~${tex(partner.pic ?? '')}. ` +
-              `Capability statement, biographies and photograph: ${href(`${SITE}/partner-kit/`, 'radiukpavlo.github.io/partner-kit')}.`,
-          ),
-        ]),
-    ),
     publicationsFull(d),
     section(
       'faCertificate',
@@ -483,6 +482,21 @@ function fullCv(d: Data): string {
           ),
         ),
     ),
+    // Last, after the record: a first-person offer to consortia reads best as a closing note.
+    section(
+      'faHandshake',
+      'Collaboration',
+      // The partner statement is third-person copy for proposals; the CV speaks in first person.
+      '\\cvintro{I welcome partners for Horizon Europe, MSCA and EuroHPC proposals in these roles.}' +
+        entries([
+          ...partner.roles.map((r) => item(tex(r.title), tex(r.description))),
+          item(
+            'Organisation',
+            `${tex(partner.picHolder)}, Participant Identification Code (PIC)~${tex(partner.pic ?? '')}. ` +
+              `Capability statement, biographies and photograph: ${href(`${SITE}/partner-kit/`, 'radiukpavlo.github.io/partner-kit')}.`,
+          ),
+        ]),
+    ),
   ].join('\n');
 }
 
@@ -495,7 +509,8 @@ function onePageCv(d: Data): string {
   const selected = d.pubs.filter((p) => p.data.selected);
   const english = d.teaching.filter((c) => c.language === 'en').length;
   const indicators = [
-    `Google Scholar h-index ${metrics.scholar.h} (${formatNumber(metrics.scholar.citations)} citations)`,
+    // The parenthesis is boxed so that 'citations' never hyphenates; the rest may wrap normally.
+    `Google Scholar h-index ${metrics.scholar.h} \\mbox{(${formatNumber(metrics.scholar.citations)} citations)}`,
     `Scopus h-index ${metrics.scopus.h}`,
     `Web of Science h-index ${metrics.wos.h}`,
   ].join('\\cvsep ');
@@ -545,16 +560,11 @@ function onePageCv(d: Data): string {
             (english ? `, ${english === 1 ? 'one' : english} taught in English` : '') +
             '.',
         ),
-      ]),
-    ),
-    section(
-      'faHandshake',
-      'Collaboration',
-      entries([
+        // Folded in here rather than a separate section: the page has no room for a heading.
         item(
-          'Partners',
-          `Open to Horizon Europe, MSCA and EuroHPC consortia as ${tex(joinAnd(partner.roles.map((r) => r.title)))} ` +
-            `(PIC~${tex(partner.pic ?? '')}). Partner kit: ${href(`${SITE}/partner-kit/`, 'radiukpavlo.github.io/partner-kit')}.`,
+          'Consortia',
+          `Horizon Europe, MSCA and EuroHPC; roles: ${tex(partner.roles.map((r) => r.title).join('; '))}. ` +
+            `PIC~${tex(partner.pic ?? '')}. Partner kit: ${href(`${SITE}/partner-kit/`, 'radiukpavlo.github.io/partner-kit')}.`,
         ),
       ]),
     ),

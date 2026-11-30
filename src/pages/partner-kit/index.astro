@@ -11,7 +11,9 @@ const profile = await getProfile();
 const partner = await getPartner();
 const links = profileLinks(profile.ids);
 const department = links.find((l) => l.key === 'department');
-const ucan = (await getCollection('projects')).find((p) => p.data.acronym === 'U_CAN')?.data;
+const allProjects = await getCollection('projects');
+const ucan = allProjects.find((p) => p.data.acronym === 'U_CAN')?.data;
+const trace = allProjects.find((p) => p.data.acronym === 'TRACE')?.data;
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 const paragraphs = (s: string) => s.split(/\n+/).filter(Boolean);
@@ -73,6 +75,13 @@ const BIOS = [
         <dd>
           {ucan.programme}: {ucan.title} ({ucan.acronym}, grant agreement {ucan.grantId}),{' '}
           <a href="/projects/">participant</a>
+        </dd>
+      </div>}
+      {trace && <div>
+        <dt>EuroHPC experience</dt>
+        <dd>
+          {`${trace.role}, ${trace.funder} Development Access allocation ${trace.grantId} (${trace.acronym}):`}
+          800 node-hours on MeluXina GPU, <a href="/projects/">details</a>
         </dd>
       </div>}
     </dl>

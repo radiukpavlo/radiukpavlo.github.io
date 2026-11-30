@@ -115,15 +115,15 @@
 \newcounter{cvsec}
 \newcommand\cvsection[2]{%
   \par\addvspace{\cvsectionskip}%
-  \needspace{5\baselineskip}%
+  \Needspace*{5\baselineskip}%
   \stepcounter{cvsec}\pdfbookmark[1]{#2}{cvsec.\thecvsec}%
   \noindent\makebox[1.5em][l]{\color{accent}\small\cvicon{#1}}{\cvheadsize\bfseries #2}\par
-  \vspace{2.5pt}{\color{rule}\hrule height 0.5pt}\par
-  \vspace{\cvaftersection}\nobreak\@afterheading}
+  \nobreak\vspace{2.5pt}{\color{rule}\hrule height 0.5pt}\par
+  \nobreak\vspace{\cvaftersection}\nobreak\@afterheading}
 \newcommand\cvsubsection[2]{%
-  \par\addvspace{\ifcv@compact 4pt\else 8pt\fi}\needspace{4\baselineskip}%
+  \par\addvspace{\ifcv@compact 4pt\else 8pt\fi}\Needspace*{4\baselineskip}%
   \noindent{\sffamily\bfseries #1}\ifx\relax#2\relax\else{\sffamily\color{muted}\enspace #2}\fi\par
-  \vspace{3pt}\nobreak\@afterheading}
+  \nobreak\vspace{3pt}\nobreak\@afterheading}
 \newcommand\cvintro[1]{{#1\par}\vspace{\ifcv@compact 3pt\else 5pt\fi}}
 
 % ---------- dated entries ----------
@@ -137,7 +137,7 @@
   \parbox[t]{\dimexpr\linewidth-\cvwhenwidth-\cvgap\relax}{\RaggedRight\leavevmode #2}%
   \par\vspace{\cvitemsep}}
 \newenvironment{cventries}{\par}{\par}
-\newcommand\cvtitle[1]{{\bfseries #1}\par}
+\newcommand\cvtitle[1]{{\bfseries\hyphenpenalty=10000 #1\par}}
 \newcommand\cvat[1]{#1\par}
 \newcommand\cvtext[1]{\par\vspace{1pt}#1\par}
 
@@ -147,9 +147,10 @@
   topsep = 1pt, partopsep = 0pt, parsep = 0pt, itemsep = 0pt}
 
 % ---------- publications ----------
-\newcommand\cvpubtitle[1]{{\bfseries #1}\par}
+\newcommand\cvpubtitle[1]{{\bfseries\hyphenpenalty=10000 #1\par}}
 \newcommand\cvlinks[1]{{\sffamily\small #1}}
-\newcommand\cvsep{\enspace{\color{muted}·}\enspace}
+% The dot stays with the preceding item; a line may break after it (the trailing glue is dropped).
+\newcommand\cvsep{\unskip\nobreak\enspace{\color{muted}·}\hskip .5em plus .2em\relax}
 \newcommand\cvmentee{\textsuperscript{†}}
 
 % Citation indicators, one row per database, never summed.

@@ -196,6 +196,8 @@ const projects = defineCollection({
     funder: z.string(),
     programme: z.string(),
     grantId: z.string().optional(),
+    /** Label for grantId when it is neither an EU grant agreement nor a state registration. */
+    idLabel: z.string().optional(),
     role: z.string(),
     start: yearMonth,
     end: yearMonth.nullable(),

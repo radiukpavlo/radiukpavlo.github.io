@@ -2,7 +2,7 @@
 # Locations are the events' published venues; they do not state the mode of attendance.
 
 # Both ITS ESQC papers were presented on 15-16 October 2026, confirmed by the author on
-# 20 October in 08_cv/05_Publications.md and 09_Service_Peer_Review_and_Community.md.
+# 20 October in career/profile/cv/05_Publications.md and 09_Service_Peer_Review_and_Community.md.
 # Proceedings are pending, so these talks have no published-paper cross-reference.
 - id: its-esqc-2026-pavlyshyn
   event: 'Intelligent Transport Systems: Ecology, Safety, Quality, Comfort'
@@ -42,6 +42,35 @@
   title: >-
     Auditing deep learning for cardiac MRI through semantic transitions and conflict-aware
     production rules
+  publications: [radiuk2026auditing]
+
+# Online talk of 17 July 2026 (official programme, Section 1, paper 3); the proceedings are
+# unpublished and the content overlaps CARDIA-X, so the talk has no publication cross-reference.
+- id: profit-ai-2026-radiuk
+  event: 6th International Conference of IT-professionals on Artificial Intelligence
+  short: ProfIT AI 2026
+  city: Coventry
+  country: United Kingdom
+  lat: 52.41
+  lon: -1.51
+  date: '2026-07'
+  kind: paper
+  title: Auditable post-hoc ECG explainability by global semantic transition and rough-set rules
+
+# Presented online on 2 July 2026 (speaker certificate); CEUR-WS declined the whole volume, so the
+# talk is listed as a presentation only.
+- id: icyberphys-2026-radiuk
+  event: 3rd International Workshop on Intelligent & CyberPhysical Systems
+  short: ICyberPhyS 2026
+  city: Khmelnytskyi
+  country: Ukraine
+  lat: 49.42
+  lon: 26.99
+  date: '2026-07'
+  kind: paper
+  title: >-
+    Auditable decision-making in intelligent cyber-physical systems using semantic transition and
+    rough sets
 
 - id: advait-2025-chaban
   event: '2nd International Workshop on Advanced Applied Information Technologies: AI & DSS'

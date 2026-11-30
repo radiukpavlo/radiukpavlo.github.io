@@ -24,6 +24,31 @@
   topics:
     - mobility
 
+# A computing-time allocation, not a monetary grant: never give it a euro value. Dates follow the
+# award correspondence (2 Nov 2026 – 2 May 2027), not the portal display.
+- id: trace-eurohpc
+  title: Porting Medical-Image Encoders and Semantic-Transition Audits to Multi-GPU HPC
+  acronym: TRACE
+  funder: EuroHPC Joint Undertaking
+  programme: Development Access call
+  grantId: EHPC-DEV-2026D11-330
+  idLabel: Allocation
+  role: Principal Investigator
+  start: '2026-11-02'
+  end: '2027-05-02'
+  status: ongoing
+  euFunded: false
+  summary: >-
+    A competitive computing-time allocation of 800 node-hours on the MeluXina GPU partition
+    (LuxProvide, Luxembourg), awarded through the EuroHPC Joint Undertaking's Development Access
+    call for November 2026 – May 2027. The project ports the medical-image encoders and
+    semantic-transition audits of the transition-matrix line of explainable-AI research, including
+    the cardiac-MRI and chest X-ray audits, to multi-GPU high-performance computing. Scientific
+    team: Prof. Oleksandr Barmak and Prof. Iurii Krak.
+  topics:
+    - xai
+    - medical
+
 - id: uav-green-energy-defects
   title: Intelligent System for Recognising Defects of Green-Energy Objects Using UAVs
   funder: Ministry of Education and Science of Ukraine

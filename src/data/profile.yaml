@@ -28,8 +28,9 @@ main:
       Pavlo Radiuk is Associate Professor of Computer Science at Khmelnytskyi National University,
       Ukraine. His research makes deep-learning decisions legible to the experts who act on them,
       through transition matrices between model and human feature spaces. He has authored more than
-      70 scientific works and is a researcher in the Khmelnytskyi traffic pilot of the Horizon
-      Europe project U_CAN.
+      70 scientific works, is a researcher in the Khmelnytskyi traffic pilot of the Horizon Europe
+      project U_CAN and is Principal Investigator of a EuroHPC Development Access allocation
+      (TRACE).
     medium: >-
       Pavlo Radiuk is Associate Professor in the Department of Computer Science, Faculty of
       Information Technologies, Khmelnytskyi National University, Ukraine, where he is also a
@@ -45,7 +46,9 @@ main:
 
       He has authored more than 70 scientific works, served on the editorial board of the Journal
       of Intelligent & Fuzzy Systems (2023–2024), and is a Researcher in the Horizon Europe project
-      U_CAN at Khmelnytskyi National University, within the EU Cities Mission.
+      U_CAN at Khmelnytskyi National University, within the EU Cities Mission. He is Principal
+      Investigator of a EuroHPC Joint Undertaking Development Access allocation (TRACE): 800
+      node-hours on the MeluXina GPU supercomputer, November 2026 – May 2027.
     long: >-
       Pavlo Radiuk is Associate Professor in the Department of Computer Science, Faculty of
       Information Technologies, Khmelnytskyi National University, Ukraine. After a B.Sc. in Applied
@@ -71,12 +74,15 @@ main:
 
       He is a Researcher in the Horizon Europe project Ukraine towards Carbon Neutrality (U_CAN,
       grant agreement 101148374) at Khmelnytskyi National University, under the EU Mission for
-      Climate-Neutral and Smart Cities, where he works on the Khmelnytskyi traffic pilot. He
-      served on the editorial board of the Journal of Intelligent & Fuzzy Systems in 2023–2024,
-      has completed 450+ peer reviews for journals and conferences (Web of Science), and serves
-      on the organising committee of the ExplAI workshop series. He held the Scholarship of the
-      Cabinet of Ministers of Ukraine for Young Scientists (2022–2024).
+      Climate-Neutral and Smart Cities, where he works on the Khmelnytskyi traffic pilot. He is
+      Principal Investigator of a EuroHPC Joint Undertaking Development Access allocation (TRACE):
+      800 node-hours on the MeluXina GPU supercomputer, November 2026 – May 2027. He served on the
+      editorial board of the Journal of Intelligent & Fuzzy Systems in 2023–2024, has completed
+      450+ peer reviews for journals and conferences (Web of Science), and serves on the organising
+      committee of the ExplAI workshop series. He held the Scholarship of the Cabinet of Ministers
+      of Ukraine for Young Scientists (2022–2024) and in 2026 received the State Stipend of the
+      National System of Researchers of Ukraine for Young Scientists.
   currently: >-
-    Working on his Doctor of Science research on interpreting the decisions of AI systems,
-    researching adaptive traffic control in the U_CAN Khmelnytskyi pilot, and co-organising the
-    ExplAI-2026 workshop on 13 November 2026.
+    Working on his Doctor of Science research on interpreting the decisions of AI systems, leading
+    the EuroHPC Development Access project TRACE as Principal Investigator, and researching adaptive
+    traffic control in the U_CAN Khmelnytskyi pilot.
