@@ -24,28 +24,28 @@
     "lighthouse": "node scripts/lighthouse.mjs lighthouse"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/sitemap": "3.7.6",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
     "@iconify-json/academicons": "1.2.4",
-    "@iconify-json/lucide": "1.2.146",
-    "@iconify-json/simple-icons": "1.2.100",
+    "@iconify-json/lucide": "1.2.160",
+    "@iconify-json/simple-icons": "1.2.104",
     "@iconify/utils": "3.1.7",
-    "@retorquere/bibtex-parser": "12.1.9",
-    "astro": "7.4.0",
-    "d3-geo": "3.1.1",
+    "@retorquere/bibtex-parser": "14.0.8",
+    "astro": "7.4.13",
+    "d3-geo": "3.1.2",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
+    "@astrojs/check": "0.9.12",
     "@fontsource-variable/source-sans-3": "5.3.1",
     "@fontsource-variable/source-serif-4": "5.3.1",
     "@types/d3-geo": "3.1.1",
     "@types/topojson-client": "3.1.5",
-    "lighthouse": "13.5.0",
-    "playwright": "1.64.1",
-    "prettier": "3.9.10",
-    "prettier-plugin-astro": "1.1.1",
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3"
   }
 }
