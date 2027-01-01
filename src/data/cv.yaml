@@ -1,6 +1,6 @@
 # Text used only by the PDF CVs (src/lib/cv-tex.ts). Everything else in the PDFs comes from the
 # same collections as the web pages. Skills and languages follow the CV knowledge base
-# (my-docs career/profile/cv/11_Skills_and_Technical_Stack.md).
+# (my-docs career/cv/11_Skills_and_Technical_Stack.md).
 main:
   summary:
     full: >-

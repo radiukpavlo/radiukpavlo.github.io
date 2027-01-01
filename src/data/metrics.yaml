@@ -1,6 +1,6 @@
 # Each database keeps its own scope and date; figures are never summed across databases.
 # Scholar: live profile reading. Scopus and WoS: the 27 November 2026 exports and profile captures
-# recorded in career/profile/cv/06_Bibliometrics.md.
+# recorded in career/cv/06_Bibliometrics.md.
 current:
   asOf: '2026-11'
   scholar:
